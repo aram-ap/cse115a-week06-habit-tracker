@@ -1,0 +1,30 @@
+F401 [*] `os` imported but unused
+ --> lint_demo.py:1:8
+  |
+1 | import os
+  |        ^^
+  |
+help: Remove unused import: `os`
+
+B006 Do not use mutable data structures for argument defaults
+ --> lint_demo.py:4:9
+  |
+4 | def f(x=[]):
+  |         ^^
+5 |     x.append(1)
+6 |     return eval("x")
+  |
+help: Replace with `None`; initialize within function
+
+S307 Use of possibly insecure function; consider using `ast.literal_eval`
+ --> lint_demo.py:6:12
+  |
+4 | def f(x=[]):
+5 |     x.append(1)
+6 |     return eval("x")
+  |            ^^^^^^^^^
+  |
+
+Found 3 errors.
+[*] 1 fixable with the `--fix` option (1 hidden fix can be enabled with the `--unsafe-fixes` option).
+ruff exit code: 1
